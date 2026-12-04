@@ -1,4 +1,13 @@
-
+def validate_positive_ratio(
+        positive_ratio: float,
+        ) -> None:
+    if 0 > positive_ratio or positive_ratio > 1:
+        # raise ValueError(f"ValueError: positive_ratio must be between 0 and 1. Received: {positive_ratio}")
+        raise ValueError(
+            f"positive_ratio must be between 0 and 1. "
+            f"Received: {positive_ratio}"
+        )
+    
 def summarize_tiles(
     tiles: list[dict],
     threshold: float = 0.05
@@ -10,6 +19,9 @@ def summarize_tiles(
     total_positive_ratio = 0
     for tile in tiles:
         positive_ratio = tile["positive_ratio"]
+
+        validate_positive_ratio(positive_ratio)
+
         if positive_ratio > 0:
             positive_ratio_count += 1
             total_positive_ratio += positive_ratio
@@ -31,10 +43,10 @@ def summarize_tiles(
 
 if __name__ == "__main__":
     tiles = [
-        {"id": "T01", "positive_ratio": 0.12},
+        {"id": "T01", "positive_ratio": 0.25},
         {"id": "T02", "positive_ratio": 0.00},
         {"id": "T03", "positive_ratio": 0.03},
-        {"id": "T04", "positive_ratio": 0.18},
+        {"id": "T04", "positive_ratio": 1.35},
         {"id": "T05", "positive_ratio": 0.00},
     ]
     result = summarize_tiles(tiles)
