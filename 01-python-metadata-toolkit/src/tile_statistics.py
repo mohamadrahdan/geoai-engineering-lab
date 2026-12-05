@@ -43,10 +43,10 @@ def summarize_tiles(
 
 if __name__ == "__main__":
     tiles = [
-        {"id": "T01", "positive_ratio": 0.25},
+        {"id": "T01", "positive_ratio": 0.12},
         {"id": "T02", "positive_ratio": 0.00},
         {"id": "T03", "positive_ratio": 0.03},
-        {"id": "T04", "positive_ratio": 1.35},
+        {"id": "T04", "positive_ratio": 0.18},
         {"id": "T05", "positive_ratio": 0.00},
     ]
     result = summarize_tiles(tiles)
