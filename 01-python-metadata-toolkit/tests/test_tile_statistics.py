@@ -1,5 +1,7 @@
 import pytest
 from src.tile_statistics import summarize_tiles
+import json
+
 
 def test_summarize_tiles_normal_case() -> None:
     # Arrange
@@ -19,6 +21,7 @@ def test_summarize_tiles_normal_case() -> None:
     assert actual["above_threshold"] == 2
     assert actual["mean_positive_ratio"] == pytest.approx(0.066)
 
+
 def test_summarize_tiles_empty_input() -> None:
     # Arrange
     tiles = []
@@ -30,6 +33,7 @@ def test_summarize_tiles_empty_input() -> None:
     assert actual["negative"] == 0
     assert actual["above_threshold"] == 0
     assert actual["mean_positive_ratio"] is None
+
 
 def test_summarize_tiles_all_negative() -> None:
     # Arrange
@@ -164,3 +168,59 @@ def test_summarize_tiles_custom_threshold(
     assert actual["negative"] == 1
     assert actual["above_threshold"] == expected_above_threshold
     assert actual["mean_positive_ratio"] == pytest.approx(0.076)
+
+
+@pytest.fixture(scope="function") # =@pytest.fixture
+# @pytest.fixture(scope="module")
+def sample_tiles() -> list[dict]:
+    return [
+        {"tile_id": "T01", "positive_ratio": 0.12},
+        {"tile_id": "T02", "positive_ratio": 0.00},
+        {"tile_id": "T03", "positive_ratio": 0.03},
+    ]
+
+def test_fixture_mutation(sample_tiles):
+    # Arrange
+    sample_tiles.pop(-1)
+    # Act
+    actual = summarize_tiles(sample_tiles)
+    # Assert
+    assert actual["total"] == 2
+
+def test_fixture_isolation(sample_tiles):
+    # Act
+    actual = summarize_tiles(sample_tiles)
+    # Assert
+    assert actual["total"] == 3
+
+
+def test_temporary_file_creation(tmp_path):
+    # Arrange
+    file_path = tmp_path / "tiles.txt"
+    expected = "GeoAI Tile Metadata"
+    # Act
+    file_path.write_text(expected, encoding="utf-8")
+    content = file_path.read_text(encoding="utf-8")
+    # Assert
+    assert file_path.exists()
+    assert content == expected
+
+
+def test_json_file_roundtrip(tmp_path, sample_tiles):
+    # Arrange
+    file_path = tmp_path / "tiles.json"
+    # Act
+    serialized = json.dumps(sample_tiles)
+    file_path.write_text(serialized, encoding="utf-8")
+    
+    content = file_path.read_text(encoding="utf-8")
+    restored_tiles = json.loads(content)
+    actual = summarize_tiles(restored_tiles)
+    # Assert
+    assert file_path.exists()
+    assert sample_tiles == restored_tiles
+    assert actual["total"] == 3
+    assert actual["positive"] == 2
+    assert actual["negative"] == 1
+    assert actual["above_threshold"] == 1
+    assert actual["mean_positive_ratio"] == pytest.approx(0.05)
