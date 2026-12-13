@@ -69,34 +69,6 @@ def test_summarize_tiles_all_positive() -> None:
     assert actual["mean_positive_ratio"] == pytest.approx(0.2875)
 
 
-# def test_summarize_tiles_invalid_negative_ratio() -> None:
-#     tiles = [
-#         {"tile_id": "T01", "positive_ratio": 0.12},
-#         {"tile_id": "T02", "positive_ratio": -0.15},
-#         {"tile_id": "T03", "positive_ratio": 0.08},
-#     ]
-
-#     with pytest.raises(
-#         ValueError, 
-#         match="positive_ratio must be between 0 and 1"
-#         ):
-#         summarize_tiles(tiles)
-
-
-# def test_summarize_tiles_invalid_upper_ratio() ->None:
-#     tiles = [
-#         {"tile_id": "T01", "positive_ratio": 0.12},
-#         {"tile_id": "T02", "positive_ratio": 1.15},
-#         {"tile_id": "T03", "positive_ratio": 0.08},
-#     ]
-
-#     with pytest.raises(
-#         ValueError,
-#         match= "positive_ratio must be between 0 and 1"
-#         ):
-#         summarize_tiles(tiles)
-
-    
 @pytest.mark.parametrize("invalid_ratio", [-0.15, 1.15])
 def test_summarize_tiles_invalid_ratio(
     invalid_ratio: float,):
@@ -192,7 +164,6 @@ def test_fixture_isolation(sample_tiles):
     actual = summarize_tiles(sample_tiles)
     # Assert
     assert actual["total"] == 3
-
 
 def test_temporary_file_creation(tmp_path):
     # Arrange
