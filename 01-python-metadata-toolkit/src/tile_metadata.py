@@ -1,4 +1,6 @@
 from dataclasses import dataclass
+from tile_loader import load_tiles
+from pathlib import Path
 
 @dataclass
 class TileMetadata:
@@ -11,7 +13,10 @@ class TileMetadata:
     def is_above_threshold(self, threshold: float = 0.05) -> bool:
         return self.positive_ratio >= threshold
 
-tile1 = TileMetadata("T01", 0.12)
+def parse_tiles(tiles: list[dict]) -> list[TileMetadata]:
+    parsed_tiles = []
+    for tile in tiles:
+        instance = TileMetadata(tile["tile_id"], tile["positive_ratio"])
+        parsed_tiles.append(instance)
 
-print(tile1.is_above_threshold())
-print(tile1.is_above_threshold(0.20))
+    return parsed_tiles
