@@ -1,6 +1,4 @@
 from dataclasses import dataclass
-from tile_loader import load_tiles
-from pathlib import Path
 
 @dataclass
 class TileMetadata:
